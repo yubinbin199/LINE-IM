@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G123 Chat Interface Preview</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            padding: 40px;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        .phone-container {
+            width: 390px;
+            height: 844px;
+            background-color: #fff;
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 8px solid #333;
+        }
+
+        /* Header */
+        .header {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            border-bottom: 1px solid #eee;
+            background: #fff;
+            flex-shrink: 0;
+        }
+        
+        .header-left, .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-icon { font-size: 24px; font-weight: bold; cursor: pointer; }
+        .title { font-size: 18px; font-weight: bold; }
+        .icon { font-size: 20px; cursor: pointer; }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            background-color: #84A9D3;
+            padding: 16px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message-row {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #ccc;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .bubble {
+            background-color: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            max-width: 280px;
+            font-size: 14px;
+            line-height: 1.5;
+            color: #333;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+
+        /* 用户消息行：靠右显示 */
+        .message-row.user-row {
+            justify-content: flex-end;
+        }
+
+        /* 用户消息气泡：使用浅绿色，和官方消息做区分 */
+        .user-bubble {
+            background-color: #DDF7C8;
+            color: #1f3b1f;
+        }
+
+        .link {
+            color: #0066CC;
+            text-decoration: underline;
+            word-break: break-all;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .game-card {
+            display: flex;
+            gap: 10px;
+            background-color: #F5F5F5;
+            padding: 8px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .card-img {
+            width: 64px;
+            height: 64px;
+            background-color: #ddd;
+            border-radius: 4px;
+            flex-shrink: 0;
+            background-image: url('https://placehold.co/64x64/png?text=Game');
+            background-size: cover;
+        }
+
+        .card-text {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .card-title { font-weight: bold; font-size: 13px; }
+        .card-desc { font-size: 11px; color: #666; }
+
+        /* Game Selection Buttons */
+        .game-btn {
+            background-color: #F0F0F0;
+            padding: 12px;
+            border-radius: 8px;
+            color: #0066CC;
+            text-align: center;
+            margin-top: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .game-btn:hover { background-color: #E0E0E0; }
+
+        /* 已选择的游戏按钮高亮，提示当前咨询目标 */
+        .game-btn.active {
+            background-color: #D9EDFF;
+            color: #0056b3;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        .footer {
+            background: #fff;
+        }
+
+        .menu-buttons {
+            height: 60px;
+            display: flex;
+        }
+
+        .menu-btn {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-top { background-color: #C5E90B; color: #005580; }
+        .btn-line { background-color: #00AEEF; color: #fff; }
+        .btn-start { background-color: #4DD0E1; color: #fff; }
+
+        .input-bar {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-top: 1px solid #ccc;
+            position: relative;
+        }
+
+        .keyboard-icon {
+            position: absolute;
+            left: 16px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .menu-toggle {
+            font-size: 14px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .scenario-label {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            font-weight: bold;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scenario 1: Direct -->
+    <div class="phone-container">
+        <div class="scenario-label">场景 1：已知游戏（直接对话）</div>
+        
+        <div class="header">
+            <div class="header-left">
+                <span class="back-icon">&lt;</span>
+                <span class="title">G123</span>
+            </div>
+            <div class="header-right">
+                <span class="icon">🔍</span>
+                <span class="icon">📄</span>
+                <span class="icon">☰</span>
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <!-- 左侧场景：先模拟用户提问 -->
+            <div class="message-row user-row">
+                <div class="bubble user-bubble">
+                    UR碎片怎麼獲得？
+                </div>
+            </div>
+
+            <!-- 左侧场景：官方再进行回复 -->
+            <div class="message-row">
+                <div class="avatar">
+                    <!-- 官方头像：使用您指定的新图片 -->
+                    <img src="assets/image-d1ebebf4-ea17-4c91-ac80-7b8b8b28f18b.png" alt="Official Avatar">
+                </div>
+                <div class="bubble">
+                    <div>只要登入即可免費獲得「萬能 UR 碎片」與「各種召喚券」等，總價值超過 10 萬鑽石的豪華培養道具！<br><br>※僅限收到本訊息的玩家。</div>
+                    <a href="#" class="link">https://s.g123.jp/43rw73fz</a>
+                    
+                    <div class="game-card">
+                        <div class="card-img"></div>
+                        <div class="card-text">
+                            <div class="card-title">平凡職業造就世界最強 反叛...</div>
+                            <div class="card-desc">在這款新作《平凡職業造就世界最強 反叛之魂》中，玩家將扮演...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="menu-buttons">
+                <div class="menu-btn btn-top">G123TOP</div>
+                <div class="menu-btn btn-line">G123公式LINE</div>
+                <div class="menu-btn btn-start">GAMESTART</div>
+            </div>
+            <div class="input-bar">
+                <span class="keyboard-icon">⌨️</span>
+                <span class="menu-toggle">メニュー ▼</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scenario 2: Select Game -->
+    <div class="phone-container">
+        <div class="scenario-label">场景 2：未知游戏（选择对话）</div>
+
+        <div class="header">
+            <div class="header-left">
+                <span class="back-icon">&lt;</span>
+                <span class="title">G123</span>
+            </div>
+            <div class="header-right">
+                <span class="icon">🔍</span>
+                <span class="icon">📄</span>
+                <span class="icon">☰</span>
+            </div>
+        </div>
+
+        <div class="chat-area">
+            <!-- 右侧场景：先模拟用户提问 -->
+            <div class="message-row user-row">
+                <div class="bubble user-bubble">
+                    特效沒有給獎勵
+                </div>
+            </div>
+
+            <!-- 右侧场景：官方再引导用户选择具体游戏 -->
+            <div class="message-row">
+                <div class="avatar">
+                    <!-- 官方头像：使用您指定的新图片 -->
+                    <img src="assets/image-d1ebebf4-ea17-4c91-ac80-7b8b8b28f18b.png" alt="Official Avatar">
+                </div>
+                <div class="bubble">
+                    <div>你好！請問您想諮詢哪個遊戲？</div>
+                    <!-- 通过 data-game 记录被选择的游戏名称，供脚本读取 -->
+                    <div class="game-btn js-game-btn" data-game="哆啦A夢漫畫旅行家">哆啦A夢漫畫旅行家</div>
+                    <div class="game-btn js-game-btn" data-game="蠟筆小新我的走格子大作戰">蠟筆小新我的走格子大作戰</div>
+                    <div class="game-btn js-game-btn" data-game="藥師少女的獨語後宮異聞錄">藥師少女的獨語後宮異聞錄</div>
+                </div>
+            </div>
+
+            <!-- 交互结果：默认隐藏，点击游戏后再显示 -->
+            <div class="message-row user-row" id="userSelectedRow" style="display: none;">
+                <div class="bubble user-bubble">
+                    我想諮詢《<span id="selectedGameName">哆啦A夢漫畫旅行家</span>》
+                </div>
+            </div>
+
+            <!-- 交互结果：默认隐藏，点击游戏后再显示 -->
+            <div class="message-row" id="officialReplyRow" style="display: none;">
+                <div class="avatar">
+                    <img src="assets/image-d1ebebf4-ea17-4c91-ac80-7b8b8b28f18b.png" alt="Official Avatar">
+                </div>
+                <div class="bubble">
+                    您新增提供了14:30的截圖與更完整的情況說明，我這邊已立即為您送交專門團隊進行追加比對，還請您稍候後續通知。
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="menu-buttons">
+                <div class="menu-btn btn-top">G123TOP</div>
+                <div class="menu-btn btn-line">G123公式LINE</div>
+                <div class="menu-btn btn-start">GAMESTART</div>
+            </div>
+            <div class="input-bar">
+                <span class="keyboard-icon">⌨️</span>
+                <span class="menu-toggle">メニュー ▼</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 右侧交互逻辑：点击某个游戏后，再展示用户与官方后续对话
+        const gameButtons = document.querySelectorAll('.js-game-btn');
+        const selectedGameNameEl = document.getElementById('selectedGameName');
+        const userSelectedRowEl = document.getElementById('userSelectedRow');
+        const officialReplyRowEl = document.getElementById('officialReplyRow');
+
+        gameButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                // 1) 清除所有按钮高亮，突出当前点击项
+                gameButtons.forEach((item) => item.classList.remove('active'));
+                btn.classList.add('active');
+
+                // 2) 更新用户发送内容里的游戏名
+                const gameName = btn.dataset.game || '';
+                selectedGameNameEl.textContent = gameName;
+
+                // 3) 显示“用户发送 + 官方回复”
+                userSelectedRowEl.style.display = 'flex';
+                officialReplyRowEl.style.display = 'flex';
+            });
+        });
+    </script>
+
+</body>
+</html>
