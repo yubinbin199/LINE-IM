@@ -8,12 +8,22 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background-color: #f0f2f5;
-            display: flex;
-            justify-content: center;
-            gap: 40px;
             padding: 40px;
             margin: 0;
             min-height: 100vh;
+        }
+
+        /* 页面总布局：上方手机模拟区 + 下方后台模拟区 */
+        .page-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* 两台手机并排展示 */
+        .phone-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
         }
 
         .phone-container {
@@ -217,9 +227,238 @@
             font-weight: bold;
             color: #666;
         }
+
+        /* 后台工单展示区域（按截图风格重做） */
+        .backend-panel {
+            margin-top: 36px;
+            background: #ffffff;
+            border: 1px solid #dfe4ea;
+            border-radius: 8px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+
+        .backend-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            border-bottom: 1px solid #e8edf3;
+            background: #f7f9fc;
+        }
+
+        .backend-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1f2d3d;
+        }
+
+        .backend-status {
+            font-size: 12px;
+            color: #7b8794;
+        }
+
+        .backend-content {
+            display: grid;
+            grid-template-columns: 260px 1fr 280px;
+            gap: 0;
+            min-height: 430px;
+        }
+
+        .backend-col {
+            padding: 0;
+            border-right: 1px solid #e8edf3;
+        }
+
+        .backend-col:last-child {
+            border-right: none;
+        }
+
+        /* 左栏：工单列表 */
+        .ticket-list-header {
+            padding: 12px;
+            border-bottom: 1px solid #eef2f6;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1f2d3d;
+        }
+
+        .ticket-list {
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .ticket-item {
+            background: #fff;
+            border: 1px solid #e5eaf0;
+            border-radius: 8px;
+            padding: 8px;
+        }
+
+        .ticket-item.main {
+            border-left: 4px solid #e74c3c;
+        }
+
+        .ticket-title {
+            font-size: 12px;
+            line-height: 1.4;
+            color: #1f2d3d;
+            margin-bottom: 4px;
+        }
+
+        .ticket-meta {
+            font-size: 11px;
+            color: #7b8794;
+        }
+
+        /* 中栏：会话区 */
+        .conversation-header {
+            padding: 14px;
+            border-bottom: 1px solid #eef2f6;
+            text-align: center;
+            font-size: 12px;
+            color: #4b5563;
+            line-height: 1.6;
+        }
+
+        .conversation-body {
+            padding: 14px;
+            background: #f9fbfd;
+            min-height: 260px;
+        }
+
+        .conversation-bubble {
+            background: #f4efe4;
+            color: #1f2937;
+            border-radius: 4px;
+            padding: 10px 12px;
+            font-size: 14px;
+            line-height: 1.6;
+            display: inline-block;
+            max-width: 90%;
+        }
+
+        /* 后台中的官方引导消息块 */
+        .backend-official-block {
+            margin-top: 12px;
+            background: #ffffff;
+            border: 1px solid #e5eaf0;
+            border-radius: 8px;
+            padding: 10px;
+            max-width: 92%;
+        }
+
+        .backend-official-title {
+            font-size: 13px;
+            color: #1f2d3d;
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .backend-option-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .backend-option {
+            background: #f3f6f9;
+            border: 1px solid #e5eaf0;
+            border-radius: 6px;
+            padding: 6px 8px;
+            font-size: 12px;
+            color: #4b5563;
+        }
+
+        /* 联动高亮：当用户在右侧选择后，后台对应选项高亮 */
+        .backend-option.active {
+            background: #d9edff;
+            border-color: #93c5fd;
+            color: #1d4ed8;
+            font-weight: 600;
+        }
+
+        .backend-selected-note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #1f2d3d;
+        }
+
+        .conversation-footer {
+            padding: 12px;
+            border-top: 1px solid #eef2f6;
+            background: #fff;
+            font-size: 12px;
+            color: #9aa5b1;
+        }
+
+        /* 右栏：Game info + User info */
+        .info-panel {
+            padding: 14px 12px;
+            background: #f8fafc;
+            height: 100%;
+        }
+
+        .info-block {
+            margin-bottom: 16px;
+        }
+
+        .info-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1f2d3d;
+            margin-bottom: 8px;
+        }
+
+        .info-card {
+            background: #fff;
+            border: 1px solid #e5eaf0;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .kv-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .kv-key {
+            color: #7b8794;
+        }
+
+        .kv-value {
+            color: #1f2d3d;
+            font-weight: 600;
+        }
+
+        /* Game info：仅展示值，英文一行、中文一行 */
+        .game-info-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .game-info-line {
+            font-size: 12px;
+            color: #1f2d3d;
+            font-weight: 600;
+        }
+
+        .backend-message {
+            font-size: 12px;
+            color: #374151;
+            line-height: 1.6;
+            margin: 0;
+        }
     </style>
 </head>
 <body>
+    <div class="page-container">
+    <div class="phone-row">
 
     <!-- Scenario 1: Direct -->
     <div class="phone-container">
@@ -348,6 +587,82 @@
             </div>
         </div>
     </div>
+    </div>
+
+    <!-- 后台模拟：结构按你给的后台截图风格布局 -->
+    <div class="backend-panel">
+        <div class="backend-header">
+            <div class="backend-title">G123 CS</div>
+            <div class="backend-status">unknown | unknown | unknown</div>
+        </div>
+        <div class="backend-content">
+            <div class="backend-col">
+                <div class="ticket-list-header">107 Tickets</div>
+                <div class="ticket-list">
+                    <div class="ticket-item main">
+                        <div class="ticket-title">Yu Binbin has created this ticket</div>
+                        <div class="ticket-meta">ansatsu · Waiting for agent</div>
+                    </div>
+                    <div class="ticket-item">
+                        <div class="ticket-title">要礼包</div>
+                        <div class="ticket-meta">iya · Replied</div>
+                    </div>
+                    <div class="ticket-item">
+                        <div class="ticket-title">魔术研究页面无法打开</div>
+                        <div class="ticket-meta">highschool · New Ticket</div>
+                    </div>
+                </div>
+            </div>
+            <div class="backend-col">
+                <div class="conversation-header">
+                    Yu Binbin has created this ticket from ticket(271422)<br>
+                    2025-03-17 11:11:14 | Yu Binbin
+                </div>
+                <div class="conversation-body">
+                    <!-- 与右侧用户首条消息保持一致，便于演示“消息进入后台” -->
+                    <div class="conversation-bubble" id="backendUserMessage">特效沒有給獎勵</div>
+
+                    <!-- 后台也展示“请选择游戏”的官方引导内容 -->
+                    <div class="backend-official-block">
+                        <div class="backend-official-title">你好！請問您想諮詢哪個遊戲？</div>
+                        <div class="backend-option-list">
+                            <div class="backend-option" data-game="哆啦A夢漫畫旅行家">哆啦A夢漫畫旅行家</div>
+                            <div class="backend-option" data-game="蠟筆小新我的走格子大作戰">蠟筆小新我的走格子大作戰</div>
+                            <div class="backend-option" data-game="藥師少女的獨語後宮異聞錄">藥師少女的獨語後宮異聞錄</div>
+                        </div>
+                        <!-- 用户选择后在后台给出联动结果提示 -->
+                        <div class="backend-selected-note" id="backendSelectedNote" style="display: none;">
+                            用户已选择：<span id="backendSelectedGameName"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="conversation-footer">Ctrl + Shift + Enter for reply</div>
+            </div>
+            <div class="backend-col">
+                <div class="info-panel">
+                    <div class="info-block">
+                        <div class="info-title">Game info</div>
+                        <div class="info-card">
+                            <!-- 按你的要求：英文一行 + 中文一行，并去掉“Game”字段文案 -->
+                            <div class="game-info-lines">
+                                <div class="game-info-line" id="backendGameInfoEn">unknown</div>
+                                <div class="game-info-line" id="backendGameInfoZh">unknown</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="info-block">
+                        <div class="info-title">User info</div>
+                        <div class="info-card">
+                            <div class="kv-row"><span class="kv-key">G123 ID</span><span class="kv-value">G1HTPALWS</span></div>
+                            <div class="kv-row"><span class="kv-key">Server ID</span><span class="kv-value">unknown</span></div>
+                            <div class="kv-row"><span class="kv-key">Game UID</span><span class="kv-value">unknown</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
 
     <script>
         // 右侧交互逻辑：点击某个游戏后，再展示用户与官方后续对话
@@ -355,6 +670,33 @@
         const selectedGameNameEl = document.getElementById('selectedGameName');
         const userSelectedRowEl = document.getElementById('userSelectedRow');
         const officialReplyRowEl = document.getElementById('officialReplyRow');
+        const backendUserMessageEl = document.getElementById('backendUserMessage');
+        const backendGameInfoEnEl = document.getElementById('backendGameInfoEn');
+        const backendGameInfoZhEl = document.getElementById('backendGameInfoZh');
+        const backendOptions = document.querySelectorAll('.backend-option');
+        const backendSelectedNoteEl = document.getElementById('backendSelectedNote');
+        const backendSelectedGameNameEl = document.getElementById('backendSelectedGameName');
+
+        // 游戏映射规则：根据你的要求同步展示 Game info 文案
+        const gameInfoMap = {
+            '哆啦A夢漫畫旅行家': {
+                en: 'doreamon',
+                zh: '哆啦A夢漫畫旅行家'
+            },
+            '蠟筆小新我的走格子大作戰': {
+                en: 'shinchan',
+                zh: '蠟筆小新我的走格子大作戰'
+            },
+            '藥師少女的獨語後宮異聞錄': {
+                en: 'kusuriya',
+                zh: '藥師少女的獨語後宮異聞錄'
+            }
+        };
+
+        // 初始化后台展示：未知游戏阶段固定展示 unknown 和用户原始问题
+        if (backendGameInfoEnEl) backendGameInfoEnEl.textContent = 'unknown';
+        if (backendGameInfoZhEl) backendGameInfoZhEl.textContent = 'unknown';
+        if (backendUserMessageEl) backendUserMessageEl.textContent = '特效沒有給獎勵';
 
         gameButtons.forEach((btn) => {
             btn.addEventListener('click', () => {
@@ -369,6 +711,22 @@
                 // 3) 显示“用户发送 + 官方回复”
                 userSelectedRowEl.style.display = 'flex';
                 officialReplyRowEl.style.display = 'flex';
+
+                // 4) 后台联动：高亮对应游戏选项并展示已选结果
+                backendOptions.forEach((option) => {
+                    option.classList.toggle('active', option.dataset.game === gameName);
+                });
+                if (backendSelectedGameNameEl) backendSelectedGameNameEl.textContent = gameName;
+                if (backendSelectedNoteEl) backendSelectedNoteEl.style.display = 'block';
+
+                // 5) 后台联动：按映射更新 Game info
+                const mappedGameInfo = gameInfoMap[gameName];
+                if (backendGameInfoEnEl) {
+                    backendGameInfoEnEl.textContent = mappedGameInfo ? mappedGameInfo.en : 'unknown';
+                }
+                if (backendGameInfoZhEl) {
+                    backendGameInfoZhEl.textContent = mappedGameInfo ? mappedGameInfo.zh : 'unknown';
+                }
             });
         });
     </script>
